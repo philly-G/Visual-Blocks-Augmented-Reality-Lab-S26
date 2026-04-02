@@ -1,0 +1,192 @@
+{
+  "project": {
+    "id": "3pkk9c",
+    "name": "3D and image outline photogenerator",
+    "creationTs": 1775159648096,
+    "lastModifiedTs": 1775160921098,
+    "userSetData": {
+      "description": "",
+      "tags": [],
+      "contactURL": "",
+      "tutorialYouTube": ""
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "image_processor_7gedg5",
+        "nodeSpecId": "image_processor",
+        "customData": {
+          "initialWidth": 480,
+          "initialHeight": 384,
+          "previewX": 512,
+          "previewY": 32,
+          "previewWidth": 480,
+          "previewHeight": 384
+        },
+        "uiData": {
+          "posX": 216.826171875,
+          "posY": 274.74188232421875,
+          "width": 176,
+          "height": 253,
+          "selected": false
+        },
+        "propValues": {
+          "hidePreview": false,
+          "resize": {
+            "width": -1,
+            "height": -1
+          },
+          "resize,,,width": -1,
+          "resize,,,height": -1
+        },
+        "incomingEdges": {
+          "image": [
+            {
+              "sourceNodeId": "input_image_xfspnn",
+              "outputId": "image"
+            }
+          ]
+        }
+      },
+      {
+        "id": "threed_photo_eh6gbs",
+        "nodeSpecId": "threed_photo",
+        "customData": {
+          "initialWidth": 240,
+          "initialHeight": 320,
+          "previewX": 1072,
+          "previewY": 32,
+          "previewWidth": 240,
+          "previewHeight": 320
+        },
+        "uiData": {
+          "posX": 832,
+          "posY": 272,
+          "width": 176,
+          "height": 205,
+          "selected": false
+        },
+        "propValues": {
+          "cameraSpeed": 0.5,
+          "cameraRadius": 0.4,
+          "cameraZ": 9.5,
+          "hidePreview": false
+        },
+        "incomingEdges": {
+          "image": [
+            {
+              "sourceNodeId": "image_processor_7gedg5",
+              "outputId": "image"
+            }
+          ],
+          "depthMapTensor": [
+            {
+              "sourceNodeId": "portrait_depth_2ug38r",
+              "outputId": "tensor"
+            }
+          ]
+        }
+      },
+      {
+        "id": "tensor_to_depthmap_z3kyuh",
+        "nodeSpecId": "tensor_to_depthmap",
+        "customData": {
+          "initialWidth": 240,
+          "initialHeight": 320,
+          "previewX": 1408,
+          "previewY": 32,
+          "previewWidth": 240,
+          "previewHeight": 320
+        },
+        "uiData": {
+          "posX": 839.37353515625,
+          "posY": 549.7418823242188,
+          "width": 188.9052734375,
+          "height": 130,
+          "selected": true
+        },
+        "propValues": {
+          "colormap": "inferno",
+          "hidePreview": false
+        },
+        "incomingEdges": {
+          "tensor": [
+            {
+              "sourceNodeId": "portrait_depth_2ug38r",
+              "outputId": "tensor"
+            }
+          ]
+        }
+      },
+      {
+        "id": "portrait_depth_2ug38r",
+        "nodeSpecId": "portrait_depth",
+        "customData": {
+          "previewX": 16,
+          "previewY": 16,
+          "previewWidth": 608,
+          "previewHeight": 240
+        },
+        "uiData": {
+          "posX": 464,
+          "posY": 400,
+          "width": 176,
+          "height": 130,
+          "selected": false
+        },
+        "propValues": {
+          "minDepth": 0,
+          "maxDepth": 1
+        },
+        "incomingEdges": {
+          "image": [
+            {
+              "sourceNodeId": "image_processor_7gedg5",
+              "outputId": "image"
+            }
+          ]
+        }
+      },
+      {
+        "id": "input_image_xfspnn",
+        "nodeSpecId": "input_image",
+        "customData": {
+          "initialWidth": 448,
+          "initialHeight": 240,
+          "previewX": 16,
+          "previewY": 16,
+          "previewWidth": 448,
+          "previewHeight": 240
+        },
+        "uiData": {
+          "posX": -32,
+          "posY": 272,
+          "width": 176,
+          "height": 180,
+          "selected": false
+        },
+        "propValues": {
+          "urls": [
+            "https://storage.googleapis.com/tfweb/visualblocks-input-images/pic1.jpg",
+            "https://storage.googleapis.com/tfweb/visualblocks-input-images/pic2.jpeg",
+            "https://storage.googleapis.com/tfweb/visualblocks-input-images/pic3.jpg",
+            "https://storage.googleapis.com/tfweb/visualblocks-input-images/pic4.jpeg",
+            "https://storage.googleapis.com/tfweb/visualblocks-input-images/pic5.jpg",
+            "https://storage.googleapis.com/tfweb/visualblocks-input-images/pic6.jpg",
+            "https://storage.googleapis.com/tfweb/visualblocks-input-images/pic7.jpeg",
+            "https://storage.googleapis.com/tfweb/visualblocks-input-images/pic8.jpg",
+            "https://storage.googleapis.com/tfweb/visualblocks-input-images/pic9.jpg"
+          ],
+          "gridColumnCount": "5",
+          "allowUserUpload": true,
+          "selectedImageUrl": "https://storage.googleapis.com/tfweb/visualblocks-input-images/pic9.jpg",
+          "hidePreview": false
+        }
+      }
+    ]
+  },
+  "customNodeUrls": [
+    "https://storage.googleapis.com/tfweb/visualblocks-github-bundles/@visualblocks/gemini@latest/dist/bundle.js"
+  ]
+}
